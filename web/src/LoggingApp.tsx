@@ -53,7 +53,7 @@ export function LoggingApp({ workspace, role, theme, getAccessToken }: LoggingAp
   const ctx = useMemo<ApiContext>(() => ({ workspace, getAccessToken }), [workspace, getAccessToken]);
 
   return (
-    <div data-theme={theme} className="flex flex-col gap-4 p-6 text-slate-900 dark:text-slate-100">
+    <div data-theme={theme} className="flex flex-col gap-4 text-slate-900 dark:text-slate-100">
       <div>
         <h2 className="text-lg font-semibold">Logs</h2>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
@@ -143,7 +143,7 @@ function Viewer({ ctx }: { ctx: ApiContext }) {
             value={searchInput}
             maxLength={500}
             onChange={(e) => setSearchInput(e.target.value)}
-            className={`${inputClass} min-w-0 flex-1`}
+            className={`${inputClass} min-w-0 grow basis-[220px]`}
           />
           <select
             aria-label="Time range"

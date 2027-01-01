@@ -39,7 +39,7 @@ export function LogTable({ entries }: { entries: LogEntry[] }) {
               type="button"
               aria-expanded={expanded}
               onClick={() => setOpen(expanded ? null : key)}
-              className="flex w-full items-start gap-2 px-2 py-1 text-left hover:bg-slate-50 dark:hover:bg-slate-900"
+              className="flex w-full flex-wrap sm:flex-nowrap items-start gap-2 px-2 py-1 text-left hover:bg-slate-50 dark:hover:bg-slate-900"
             >
               <time dateTime={e.timestamp} title={e.timestamp} className="shrink-0 text-slate-500 dark:text-slate-400">
                 {formatTimestamp(e.timestamp)}
@@ -48,7 +48,16 @@ export function LogTable({ entries }: { entries: LogEntry[] }) {
               <span className="w-28 shrink-0 truncate text-indigo-700 dark:text-indigo-300" title={e.module}>
                 {e.module}
               </span>
-              <span className={`min-w-0 flex-1 ${expanded ? "whitespace-pre-wrap break-all" : "truncate"}`}>{e.line}</span>
+              {/* Below 640px the message takes its own line; beside the other columns it has no width left. */}
+              <span
+                className={
+                  expanded
+                    ? "min-w-0 grow basis-full whitespace-pre-wrap break-all sm:basis-0"
+                    : "min-w-0 grow basis-full break-words sm:basis-0 sm:truncate"
+                }
+              >
+                {e.line}
+              </span>
             </button>
             {expanded && (
               <div className="border-t border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
@@ -68,7 +77,7 @@ export function LogTable({ entries }: { entries: LogEntry[] }) {
                     .map(([k, v]) => (
                       <div key={k} className="contents">
                         <dt className="text-slate-500 dark:text-slate-400">{k}</dt>
-                        <dd className="font-mono">{v}</dd>
+                        <dd className="min-w-0 break-all font-mono">{v}</dd>
                       </div>
                     ))}
                 </dl>
