@@ -79,7 +79,7 @@ const LEVEL_TONES: Record<Level, string> = {
 
 export function LevelBadge({ level }: { level: Level }) {
   return (
-    <span className={`inline-block w-16 rounded px-1.5 py-0.5 text-center text-xs font-medium ${LEVEL_TONES[level] ?? LEVEL_TONES.unknown}`}>
+    <span className={`inline-block w-16 shrink-0 rounded px-1.5 py-0.5 text-center text-xs font-medium ${LEVEL_TONES[level] ?? LEVEL_TONES.unknown}`}>
       {LEVEL_LABELS[level] ?? level}
     </span>
   );

@@ -89,7 +89,7 @@ export function DevShell() {
           </button>
         </div>
       </header>
-      <main>
+      <main className="p-6">
         <LoggingApp workspace={workspace} role={role} theme={theme} getAccessToken={getAccessToken} />
       </main>
     </div>
